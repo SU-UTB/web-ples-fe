@@ -1,8 +1,8 @@
 ---
-import '@fontsource/great-vibes';
-import '@fontsource-variable/playfair-display';
-import '@fontsource-variable/playfair-display/wght-italic.css';
-import '../styles/global.css';
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource/great-vibes";
+import "../styles/global.css";
 
 interface Props {
   title?: string;
@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'XXV. Reprezentační ples UTB 2027',
-  description = 'Tajemství stříbrné noci – XXV. ročník Reprezentačního plesu Univerzity Tomáše Bati ve Zlíně.',
+  title = "XXV. Reprezentační ples UTB 2027",
+  description = "Tajemství stříbrné noci – XXV. ročník Reprezentačního plesu Univerzity Tomáše Bati ve Zlíně.",
 } = Astro.props;
 ---
 
@@ -24,7 +24,7 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="bg-beige text-brown font-serif antialiased selection:bg-pink selection:text-brown">
+  <body class="bg-cream text-brown font-serif antialiased selection:bg-pink selection:text-brown">
     <slot />
   </body>
 </html>

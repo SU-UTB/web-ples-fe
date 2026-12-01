@@ -3,7 +3,7 @@ import { PLES_DATA } from '../data/ples';
 import NavbarScallop from './ui/NavbarScallop';
 ---
 
-<header class="absolute top-0 left-0 right-0 z-50 bg-beige text-brown">
+<header class="fixed top-0 left-0 right-0 z-50 bg-cream text-brown">
   <nav
     aria-label="Hlavní navigace"
     class="relative mx-auto flex h-12 md:h-24 max-w-4xl items-center justify-end px-4 md:justify-center"
@@ -46,7 +46,7 @@ import NavbarScallop from './ui/NavbarScallop';
 
     <div
       id="mobile-navigation"
-      class="invisible fixed inset-x-0 top-12 bottom-0 z-40 flex -translate-y-full items-center justify-center bg-beige px-6 opacity-0 transition-[translate,opacity,visibility] duration-500 ease-out motion-reduce:duration-0 md:hidden"
+      class="invisible fixed inset-x-0 top-12 bottom-0 z-40 flex -translate-y-full items-center justify-center bg-cream px-6 opacity-0 transition-[translate,opacity,visibility] duration-500 ease-out motion-reduce:duration-0 md:hidden"
       data-mobile-menu
       aria-hidden="true"
       inert
@@ -71,6 +71,30 @@ import NavbarScallop from './ui/NavbarScallop';
 </header>
 
 <script>
+  const header = document.querySelector<HTMLElement>('header');
+
+  header?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target || target.closest('a, button, [data-mobile-menu]')) return;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('header a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const targetId = link.getAttribute('href')?.slice(1);
+      if (!targetId) return;
+
+      const target = document.getElementById(targetId);
+      if (target) {
+        event.preventDefault();
+        const headerHeight = header?.offsetHeight ?? 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
   const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
 

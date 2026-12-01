@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 interface CountdownProps {
   targetDateISO: string;
@@ -30,7 +30,7 @@ function calculateTimeLeft(targetTimestamp: number): TimeLeft {
 export default function Countdown({ targetDateISO }: CountdownProps) {
   const targetTimestamp = new Date(targetDateISO).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
-    calculateTimeLeft(targetTimestamp)
+    calculateTimeLeft(targetTimestamp),
   );
 
   useEffect(() => {
@@ -43,31 +43,31 @@ export default function Countdown({ targetDateISO }: CountdownProps) {
 
   const items = [
     {
-      unit: 'days',
+      unit: "days",
       value: timeLeft.days,
-      label: getCzechPlural(timeLeft.days, 'den', 'dny', 'dnů'),
+      label: getCzechPlural(timeLeft.days, "den", "dny", "dnů"),
     },
     {
-      unit: 'hours',
+      unit: "hours",
       value: timeLeft.hours,
-      label: getCzechPlural(timeLeft.hours, 'hodina', 'hodiny', 'hodin'),
+      label: getCzechPlural(timeLeft.hours, "hodina", "hodiny", "hodin"),
     },
     {
-      unit: 'minutes',
+      unit: "minutes",
       value: timeLeft.minutes,
-      label: getCzechPlural(timeLeft.minutes, 'minuta', 'minuty', 'minut'),
+      label: getCzechPlural(timeLeft.minutes, "minuta", "minuty", "minut"),
     },
     {
-      unit: 'seconds',
+      unit: "seconds",
       value: timeLeft.seconds,
-      label: getCzechPlural(timeLeft.seconds, 'sekunda', 'sekundy', 'sekund'),
+      label: getCzechPlural(timeLeft.seconds, "sekunda", "sekundy", "sekund"),
     },
   ];
 
   return (
     <section
       aria-label="Odpočet do začátku plesu"
-      className="bg-beige px-4 py-10 text-brown sm:py-14"
+      className="bg-cream px-4 py-10 text-brown sm:py-14"
     >
       <div className="mx-auto flex max-w-2xl items-start justify-center gap-2 sm:gap-5">
         {items.map((item, idx) => (

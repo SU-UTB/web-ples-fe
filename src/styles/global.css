@@ -2,14 +2,14 @@
 
 @theme {
   /* Vlastní barevná paleta */
-  --color-beige: #FFFDE8;
-  --color-brown: #4E2E24;
-  --color-pink: #F2C4D4;
-  --color-burgundy: #5A1F2E;
-  --color-wine: #7A2F42;
-  --color-blush: #EBC8CF;
-  --color-cream: #FFF9EC;
-  --color-silver: #C9C4C3;
+  --color-cream: #fffde8;
+  --color-brown: #4e2e24;
+  --color-pink: #f2c4d4;
+  --color-burgundy: #5a1f2e;
+  --color-wine: #7a2f42;
+  --color-blush: #ebc8cf;
+  --color-cream: #fff9ec;
+  --color-silver: #c9c4c3;
   --font-script: "Great Vibes", cursive;
   --font-serif: "Playfair Display Variable", "Playfair Display", Georgia, serif;
 }
@@ -17,7 +17,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-beige);
+    background-color: var(--color-cream);
     color: var(--color-brown);
     font-family: var(--font-serif);
   }

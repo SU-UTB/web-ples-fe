@@ -1,39 +1,46 @@
 ---
-import WaveBorder from './ui/WaveBorder';
-import { PLES_DATA } from '../data/ples';
+import { PLES_DATA } from "../data/ples";
+import WaveBorder from "./ui/WaveBorder";
 ---
 
-<section id="o-plese" class="relative overflow-hidden bg-brown text-beige">
+<section id="o-plese" class="relative overflow-hidden bg-brown text-cream">
   <WaveBorder position="top" client:load />
 
   <div class="mx-auto max-w-4xl px-5 py-12 text-center sm:px-8 lg:py-16">
     <header>
-      <h2 class="font-script text-5xl font-normal leading-none text-beige sm:text-6xl lg:text-7xl">
+      <h2 class="font-script text-5xl font-normal leading-none text-cream sm:text-6xl lg:text-7xl">
         {PLES_DATA.about.title}
       </h2>
     </header>
 
-    <div class="mt-6 space-y-4 text-md font-extrabold leading-relaxed text-beige sm:text-lg sm:leading-7">
-      {PLES_DATA.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <div class="mt-6 space-y-4 text-md font-extrabold leading-relaxed text-cream sm:text-lg sm:leading-7">
+      {PLES_DATA.about.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
       <p>
-        {PLES_DATA.about.instagramText}{' '}
+        {PLES_DATA.about.instagramText}{" "}
         <a
           class="underline underline-offset-4 transition hover:text-pink"
           href={PLES_DATA.about.instagramUrl}
           target="_blank"
           rel="noreferrer"
-        >Instagramu</a>.
+        >
+          Instagramu
+        </a>
+        .
       </p>
     </div>
 
     <div class="mt-14 lg:mt-16">
-      <h3 class="font-script text-5xl font-normal leading-none text-beige sm:text-6xl lg:text-7xl">
+      <h3 class="font-script text-5xl font-normal leading-none text-cream sm:text-6xl lg:text-7xl">
         {PLES_DATA.dresscode.title}
       </h3>
-      <div class="mt-6 space-y-6 text-sm font-extrabold leading-relaxed text-beige sm:text-lg sm:leading-7">
+      <div class="mt-6 space-y-6 text-sm font-extrabold leading-relaxed text-cream sm:text-lg sm:leading-7">
         <p>{PLES_DATA.dresscode.paragraphs[0]}</p>
         <div class="space-y-4">
-          {PLES_DATA.dresscode.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+          {PLES_DATA.dresscode.paragraphs.slice(1).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
       </div>
     </div>

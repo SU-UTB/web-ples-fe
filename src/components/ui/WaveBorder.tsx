@@ -1,19 +1,17 @@
-import * as React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 interface WaveBorderProps {
-  position?: 'top' | 'bottom';
+  position?: "top" | "bottom";
   className?: string;
 }
 
 const WAVE_UNIT_WIDTH = 137.875;
 const WAVE_HEIGHT = 73;
-const STROKE_COLOR = '#FFFDE9';
 const STROKE_WIDTH = 12.2556;
 
 export default function WaveBorder({
-  position = 'top',
-  className = '',
+  position = "top",
+  className = "",
 }: WaveBorderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [waveCount, setWaveCount] = useState(10);
@@ -43,7 +41,7 @@ export default function WaveBorder({
       ref={containerRef}
       aria-hidden="true"
       className={`pointer-events-none w-full overflow-hidden leading-none ${
-        position === 'bottom' ? 'scale-y-[-1]' : ''
+        position === "bottom" ? "scale-y-[-1]" : ""
       } ${className}`}
     >
       <svg
@@ -67,13 +65,13 @@ export default function WaveBorder({
                 d={`M${x0} 0C${x1} 56.6747 ${x2} 56.6747 ${x3} 0`}
                 strokeWidth={STROKE_WIDTH}
                 strokeLinecap="round"
-                stroke={STROKE_COLOR}
+                className="stroke-cream"
               />
               <path
                 d={`M${x0} 0C${x1} 87.8457 ${x2} 87.8457 ${x3} 0`}
                 strokeWidth={STROKE_WIDTH}
                 strokeLinecap="round"
-                stroke={STROKE_COLOR}
+                className="stroke-cream"
               />
             </g>
           );
