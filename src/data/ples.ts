@@ -100,7 +100,7 @@ export const PLES_DATA = {
     tiers: [
       {
         name: 'Na stání',
-        description: '(možnost sezení na volně dostupných sedácích bez stolu a místenky)',
+        description: '(možnost sezení na volně dostupných sedačkách bez stolu a místenky)',
         price: '400 Kč',
       },
       {
