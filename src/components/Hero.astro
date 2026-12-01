@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero/hero.jpg';
+import { PLES_DATA } from '../data/ples';
+---
+
+<section class="relative h-[78vh] min-h-125 max-h-205 w-full overflow-hidden bg-brown">
+  <Image
+    src={heroImage}
+    alt="XXV. Reprezentační ples UTB 2027"
+    class="h-full w-full object-cover object-center"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <!-- Jemné ztmavení nahoře a vpravo pro perfektní čitelnost bílého písma -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/15 to-black/25"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-0 bg-linear-to-l from-black/35 via-transparent to-transparent"
+  ></div>
+
+  <!-- Nadpis v horní pravé části přesně podle grafického návrhu -->
+  <div
+    class="relative z-10 mx-auto flex h-full max-w-7xl flex-col items-center justify-start px-6 pt-24 text-center sm:px-10 md:items-end md:pt-24 md:text-right"
+  >
+    <div class="max-w-3xl">
+      <h1
+        class="font-script text-5xl leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-6xl lg:text-[4.35rem]"
+      >
+        {PLES_DATA.hero.title}
+      </h1>
+      <p
+        class="mt-1 font-serif text-xl italic tracking-wide text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] sm:text-2xl md:pr-8 lg:text-[1.7rem]"
+      >
+        {PLES_DATA.hero.subtitle}
+      </p>
+    </div>
+  </div>
+</section>

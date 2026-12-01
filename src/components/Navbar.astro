@@ -1,0 +1,79 @@
+---
+import { PLES_DATA } from '../data/ples';
+---
+
+<header class="absolute top-0 left-0 right-0 z-30">
+  <nav
+    aria-label="Hlavní navigace"
+    class="mx-auto flex max-w-7xl items-center justify-end px-6 py-5 sm:px-10"
+  >
+    <!-- Desktop odkazy -->
+    <ul class="hidden items-center gap-8 md:flex lg:gap-10">
+      {
+        PLES_DATA.navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-lg tracking-wide text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)] transition hover:text-pink"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Mobilní tlačítko -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Otevřít menu"
+      class="inline-flex items-center justify-center rounded-md p-2 text-white drop-shadow md:hidden"
+    >
+      <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobilní rozbalovací menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-b border-pink/30 bg-brown/95 px-6 py-5 backdrop-blur-sm md:hidden"
+  >
+    <ul class="flex flex-col items-center gap-4">
+      {
+        PLES_DATA.navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="mobile-nav-link block py-1 text-xl text-beige transition hover:text-pink"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const links = document.querySelectorAll('.mobile-nav-link');
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
