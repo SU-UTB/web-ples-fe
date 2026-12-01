@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+@theme {
+  /* Vlastní barevná paleta */
+  --color-beige: #FFFDE8;
+  --color-brown: #4E2E24;
+  --color-pink: #F2C4D4;
+
+  /* Typografie */
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-beige);
+    color: var(--color-brown);
+    font-family: var(--font-serif);
+  }
+}
