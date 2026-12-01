@@ -45,7 +45,7 @@ export default function Countdown({ targetDateISO }: CountdownProps) {
   return (
     <section
       aria-label="Odpočet do začátku plesu"
-      className="bg-beige px-4 py-12 text-brown sm:py-16"
+      className="bg-beige px-4 py-10 text-brown sm:py-14"
     >
       <div className="mx-auto flex max-w-2xl items-start justify-center gap-2 sm:gap-5">
         {items.map((item, idx) => (

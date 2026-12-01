@@ -5,8 +5,11 @@
   --color-beige: #FFFDE8;
   --color-brown: #4E2E24;
   --color-pink: #F2C4D4;
-
-  /* Typografie */
+  --color-burgundy: #5A1F2E;
+  --color-wine: #7A2F42;
+  --color-blush: #EBC8CF;
+  --color-cream: #FFF9EC;
+  --color-silver: #C9C4C3;
   --font-script: "Great Vibes", cursive;
   --font-serif: "Playfair Display Variable", "Playfair Display", Georgia, serif;
 }

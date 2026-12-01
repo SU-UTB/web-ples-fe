@@ -1,0 +1,26 @@
+---
+import ScallopDivider from './ui/ScallopDivider.astro';
+import { PLES_DATA } from '../data/ples';
+---
+
+<section id="program" class="relative overflow-hidden bg-cream py-24 text-burgundy">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <header class="text-center">
+      <p class="mb-3 text-xs uppercase tracking-[0.24em] text-wine/70">19. února 2027 · Kongresové centrum Zlín</p>
+      <h2 class="font-script text-7xl font-normal leading-none sm:text-8xl">{PLES_DATA.program.title}</h2>
+      <p class="mt-5 text-sm italic text-brown/75">{PLES_DATA.program.subtitle}</p>
+    </header>
+
+    <div class="relative mx-auto mt-14 max-w-5xl overflow-hidden rounded-[50%_50%_20px_20px/35px_35px_20px_20px] bg-beige/70 px-6 py-10 sm:px-14">
+      {PLES_DATA.program.items.map((item) => (
+        <article class="grid grid-cols-[72px_1fr] items-center gap-5 py-1.5 sm:grid-cols-[90px_1fr_2fr]">
+          <time class="text-lg tabular-nums">{item.time}</time>
+          <span class="hidden h-px bg-burgundy/20 sm:block" aria-hidden="true"></span>
+          <h3 class="col-start-2 text-sm font-normal sm:col-start-3 sm:text-base">{item.title}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+  <ScallopDivider top class="text-burgundy" />
+  <ScallopDivider class="text-burgundy" />
+</section>

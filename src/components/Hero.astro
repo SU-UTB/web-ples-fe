@@ -4,26 +4,21 @@ import heroImage from '../assets/hero/hero.jpg';
 import { PLES_DATA } from '../data/ples';
 ---
 
-<section class="relative h-[78vh] min-h-125 max-h-205 w-full overflow-hidden bg-brown">
+<section class="relative h-[44vh] min-h-[360px] max-h-[620px] w-full overflow-hidden bg-brown pt-9">
   <Image
     src={heroImage}
     alt="XXV. Reprezentační ples UTB 2027"
-    class="h-full w-full object-cover object-center"
+    class="h-full w-full object-cover object-[52%_42%]"
     loading="eager"
     fetchpriority="high"
   />
 
   <!-- Jemné ztmavení nahoře a vpravo pro perfektní čitelnost bílého písma -->
-  <div
-    class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/15 to-black/25"
-  ></div>
-  <div
-    class="pointer-events-none absolute inset-0 bg-linear-to-l from-black/35 via-transparent to-transparent"
-  ></div>
+  <div class="pointer-events-none absolute inset-0 bg-black/10"></div>
 
   <!-- Nadpis v horní pravé části přesně podle grafického návrhu -->
   <div
-    class="relative z-10 mx-auto flex h-full max-w-7xl flex-col items-center justify-start px-6 pt-24 text-center sm:px-10 md:items-end md:pt-24 md:text-right"
+    class="relative z-10 mx-auto flex h-full max-w-7xl flex-col items-center justify-start px-4 pt-16 text-center sm:items-end sm:pt-20 sm:text-right"
   >
     <div class="max-w-3xl">
       <h1

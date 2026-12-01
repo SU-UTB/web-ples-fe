@@ -3,6 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Countdown from '../components/Countdown';
+import AboutAndDresscode from '../components/AboutAndDresscode.astro';
+import Program from '../components/Program.astro';
+import Tickets from '../components/Tickets.astro';
+import Gallery from '../components/Gallery';
+import Contacts from '../components/Contacts.astro';
+import Partners from '../components/Partners.astro';
+import Footer from '../components/Footer.astro';
 import { PLES_DATA } from '../data/ples';
 ---
 
@@ -11,5 +18,12 @@ import { PLES_DATA } from '../data/ples';
   <main>
     <Hero />
     <Countdown client:load targetDateISO={PLES_DATA.eventDateISO} />
+    <AboutAndDresscode />
+    <Program />
+    <Tickets />
+    <Gallery client:load />
+    <Contacts />
+    <Partners />
   </main>
+  <Footer />
 </Layout>
