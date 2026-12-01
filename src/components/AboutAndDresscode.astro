@@ -1,39 +1,43 @@
 ---
-import ScallopDivider from './ui/ScallopDivider.astro';
+import WaveBorder from './ui/WaveBorder';
 import { PLES_DATA } from '../data/ples';
 ---
 
-<section id="o-plese" class="relative overflow-hidden bg-brown px-5 py-20 text-beige sm:px-8 lg:py-24">
-  <div class="mx-auto max-w-6xl">
-    <header class="text-center">
-      <p class="mb-3 text-xs uppercase tracking-[0.28em] text-pink/80">Univerzita Tomáše Bati ve Zlíně</p>
-      <h2 class="font-script text-6xl font-normal leading-none text-cream sm:text-7xl lg:text-8xl">
+<section id="o-plese" class="relative overflow-hidden bg-brown text-beige">
+  <WaveBorder position="top" client:load />
+
+  <div class="mx-auto max-w-4xl px-5 py-12 text-center sm:px-8 lg:py-16">
+    <header>
+      <h2 class="font-script text-5xl font-normal leading-none text-beige sm:text-6xl lg:text-7xl">
         {PLES_DATA.about.title}
       </h2>
     </header>
 
-    <div class="mt-14 grid items-start gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
-      <div class="grid gap-5 text-sm leading-7 text-cream/90 md:grid-cols-2 md:gap-8 md:text-base">
-        {PLES_DATA.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-      <aside class="border border-pink/45 px-7 py-9 text-center">
-        <span class="mb-4 block text-pink" aria-hidden="true">✦</span>
-        <p class="text-sm leading-7">{PLES_DATA.about.instagramText}</p>
+    <div class="mt-6 space-y-4 text-md font-extrabold leading-relaxed text-beige sm:text-lg sm:leading-7">
+      {PLES_DATA.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        {PLES_DATA.about.instagramText}{' '}
         <a
-          class="mt-2 inline-block border-b border-pink/70 pb-1 text-pink transition hover:text-white"
+          class="underline underline-offset-4 transition hover:text-pink"
           href={PLES_DATA.about.instagramUrl}
           target="_blank"
           rel="noreferrer"
-        >Instagramu ↗</a>
-      </aside>
+        >Instagramu</a>.
+      </p>
+    </div>
+
+    <div class="mt-14 lg:mt-16">
+      <h3 class="font-script text-5xl font-normal leading-none text-beige sm:text-6xl lg:text-7xl">
+        {PLES_DATA.dresscode.title}
+      </h3>
+      <div class="mt-6 space-y-6 text-sm font-extrabold leading-relaxed text-beige sm:text-lg sm:leading-7">
+        <p>{PLES_DATA.dresscode.paragraphs[0]}</p>
+        <div class="space-y-4">
+          {PLES_DATA.dresscode.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="mx-auto mt-24 max-w-6xl border-y border-pink/35 px-2 py-12 sm:px-8">
-    <h3 class="text-center font-script text-5xl font-normal text-cream sm:text-6xl">{PLES_DATA.dresscode.title}</h3>
-    <div class="mx-auto mt-8 max-w-4xl space-y-5 text-sm leading-7 text-cream/90 md:text-base">
-      {PLES_DATA.dresscode.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-    </div>
-  </div>
-  <ScallopDivider class="text-beige" />
+  <WaveBorder position="bottom" client:load />
 </section>
