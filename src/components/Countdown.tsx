@@ -29,11 +29,16 @@ function calculateTimeLeft(targetTimestamp: number): TimeLeft {
 
 export default function Countdown({ targetDateISO }: CountdownProps) {
   const targetTimestamp = new Date(targetDateISO).getTime();
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
-    calculateTimeLeft(targetTimestamp),
-  );
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
 
   useEffect(() => {
+    setTimeLeft(calculateTimeLeft(targetTimestamp));
+
     const timer = window.setInterval(() => {
       setTimeLeft(calculateTimeLeft(targetTimestamp));
     }, 1000);
