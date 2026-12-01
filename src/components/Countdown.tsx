@@ -11,6 +11,12 @@ interface TimeLeft {
   seconds: number;
 }
 
+function getCzechPlural(value: number, one: string, few: string, many: string) {
+  if (value === 1) return one;
+  if (value >= 2 && value <= 4) return few;
+  return many;
+}
+
 function calculateTimeLeft(targetTimestamp: number): TimeLeft {
   const diff = Math.max(0, targetTimestamp - Date.now());
   return {
@@ -36,10 +42,26 @@ export default function Countdown({ targetDateISO }: CountdownProps) {
   }, [targetTimestamp]);
 
   const items = [
-    { value: timeLeft.days, label: 'dny' },
-    { value: timeLeft.hours, label: 'hodiny' },
-    { value: timeLeft.minutes, label: 'minuty' },
-    { value: timeLeft.seconds, label: 'sekundy' },
+    {
+      unit: 'days',
+      value: timeLeft.days,
+      label: getCzechPlural(timeLeft.days, 'den', 'dny', 'dnů'),
+    },
+    {
+      unit: 'hours',
+      value: timeLeft.hours,
+      label: getCzechPlural(timeLeft.hours, 'hodina', 'hodiny', 'hodin'),
+    },
+    {
+      unit: 'minutes',
+      value: timeLeft.minutes,
+      label: getCzechPlural(timeLeft.minutes, 'minuta', 'minuty', 'minut'),
+    },
+    {
+      unit: 'seconds',
+      value: timeLeft.seconds,
+      label: getCzechPlural(timeLeft.seconds, 'sekunda', 'sekundy', 'sekund'),
+    },
   ];
 
   return (
@@ -49,12 +71,12 @@ export default function Countdown({ targetDateISO }: CountdownProps) {
     >
       <div className="mx-auto flex max-w-2xl items-start justify-center gap-2 sm:gap-5">
         {items.map((item, idx) => (
-          <div key={item.label} className="flex items-start gap-2 sm:gap-5">
+          <div key={item.unit} className="flex items-start gap-2 sm:gap-5">
             <div className="flex min-w-[3.4rem] flex-col items-center sm:min-w-[4.8rem]">
               <span className="font-serif text-4xl font-normal tabular-nums tracking-tight sm:text-5xl md:text-[3.5rem]">
                 {item.value}
               </span>
-              <span className="mt-1.5 font-serif text-base italic text-brown/90 sm:text-lg">
+              <span className="mt-1.5 font-script text-base text-brown/90 sm:text-lg">
                 {item.label}
               </span>
             </div>
