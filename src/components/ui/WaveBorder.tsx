@@ -51,7 +51,7 @@ export default function WaveBorder({
         preserveAspectRatio="none"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="block w-full h-12 sm:h-16 lg:h-[73px]"
+        className="block w-full h-12 sm:h-16 lg:h-18.25"
       >
         {Array.from({ length: waveCount }, (_, i) => {
           const x0 = i * WAVE_UNIT_WIDTH;
