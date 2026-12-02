@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  /* Vlastní barevná paleta */
+  --color-cream: #fffde8;
+  --color-brown: #4e2e24;
+  --color-pink: #f2c4d4;
+  --color-burgundy: #5a1f2e;
+  --color-wine: #7a2f42;
+  --color-blush: #ebc8cf;
+  --color-cream: #fff9ec;
+  --color-silver: #c9c4c3;
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-brown);
+    font-family: var(--font-serif);
+  }
+}

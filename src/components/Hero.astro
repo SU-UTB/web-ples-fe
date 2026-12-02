@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "../assets/hero/hero.jpg";
+import HeroText from "./HeroText";
+---
+
+<section class="relative isolate w-full overflow-hidden bg-brown pt-12 sm:min-h-[90svh] md:pt-24">
+  <div
+    style={`--hero-aspect-ratio: ${heroImage.width} / ${heroImage.height}`}
+    class="relative aspect-(--hero-aspect-ratio) w-full sm:aspect-auto sm:min-h-[calc(90svh-3rem)] md:min-h-[calc(90svh-6rem)]"
+  >
+    <Image
+      src={heroImage}
+      alt="XXV. Reprezentační ples UTB 2027"
+      class="absolute inset-0 size-full object-contain object-[52%_42%] sm:object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <div class="pointer-events-none absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-7xl justify-end px-4 pt-4 lg:pt-16">
+      <div class="w-full max-w-[70vw] lg:max-w-200">
+        <HeroText className="h-auto w-full" />
+      </div>
+    </div>
+  </div>
+</section>

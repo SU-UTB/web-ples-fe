@@ -1,0 +1,147 @@
+---
+import { PLES_DATA } from '../data/ples';
+import NavbarScallop from './ui/NavbarScallop';
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-cream text-brown">
+  <nav
+    aria-label="Hlavní navigace"
+    class="relative mx-auto flex h-12 md:h-24 max-w-4xl items-center justify-end px-4 md:justify-center"
+  >
+    <ul class="hidden items-center justify-center gap-5 md:flex md:gap-20 lg:gap-30">
+      {
+        PLES_DATA.navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-2xl font-bold tracking-wide text-brown transition hover:text-pink"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button
+      type="button"
+      class="menu-toggle group relative z-50 flex size-10 items-center justify-center md:hidden"
+      aria-label="Otevřít navigaci"
+      aria-controls="mobile-navigation"
+      aria-expanded="false"
+      data-open="false"
+      data-menu-toggle
+    >
+      <span class="sr-only">Otevřít navigaci</span>
+      <span
+        class="absolute h-0.5 w-6 -translate-y-1.5 rounded-full bg-current transition-transform duration-300 motion-reduce:duration-0 group-data-[open=true]:translate-y-0 group-data-[open=true]:rotate-45"
+        aria-hidden="true"></span>
+      <span
+        class="absolute h-0.5 w-6 rounded-full bg-current transition-opacity duration-300 motion-reduce:duration-0 group-data-[open=true]:opacity-0"
+        aria-hidden="true"></span>
+      <span
+        class="absolute h-0.5 w-6 translate-y-1.5 rounded-full bg-current transition-transform duration-300 motion-reduce:duration-0 group-data-[open=true]:translate-y-0 group-data-[open=true]:-rotate-45"
+        aria-hidden="true"></span>
+    </button>
+
+    <div
+      id="mobile-navigation"
+      class="invisible fixed inset-x-0 top-12 bottom-0 z-40 flex -translate-y-full items-center justify-center bg-cream px-6 opacity-0 transition-[translate,opacity,visibility] duration-500 ease-out motion-reduce:duration-0 md:hidden"
+      data-mobile-menu
+      aria-hidden="true"
+      inert
+    >
+      <ul class="flex flex-col items-center gap-8">
+        {
+          PLES_DATA.navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-3xl font-bold tracking-wide text-brown transition hover:text-pink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+  <NavbarScallop className="pointer-events-none absolute top-full left-0 z-45 h-auto w-full -translate-y-1/2 text-pink" />
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('header');
+
+  header?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target || target.closest('a, button, [data-mobile-menu]')) return;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('header a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const targetId = link.getAttribute('href')?.slice(1);
+      if (!targetId) return;
+
+      const target = document.getElementById(targetId);
+      if (target) {
+        event.preventDefault();
+        const headerHeight = header?.offsetHeight ?? 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  if (menuToggle && mobileMenu) {
+    let previousOverflow = '';
+
+    const setMenuOpen = (isOpen: boolean) => {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Zavřít navigaci' : 'Otevřít navigaci');
+      menuToggle.dataset.open = String(isOpen);
+      mobileMenu.classList.toggle('invisible', !isOpen);
+      mobileMenu.classList.toggle('translate-y-0', isOpen);
+      mobileMenu.classList.toggle('-translate-y-full', !isOpen);
+      mobileMenu.classList.toggle('opacity-100', isOpen);
+      mobileMenu.classList.toggle('opacity-0', !isOpen);
+      mobileMenu.classList.toggle('pointer-events-auto', isOpen);
+      mobileMenu.classList.toggle('pointer-events-none', !isOpen);
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+      mobileMenu.inert = !isOpen;
+
+      if (isOpen) {
+        previousOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+      } else {
+        document.documentElement.style.overflow = previousOverflow;
+      }
+    };
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+      if (event.matches && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+      }
+    });
+  }
+</script>

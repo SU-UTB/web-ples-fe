@@ -1,0 +1,151 @@
+---
+import { PLES_DATA } from '../data/ples';
+---
+
+<section id="vstupenky" class="bg-brown py-20 text-cream lg:py-28">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <header class="text-center">
+      <h2 class="font-script text-6xl font-normal leading-none sm:text-7xl">{PLES_DATA.tickets.title}</h2>
+    </header>
+
+    <div class="mx-auto mt-10 max-w-3xl space-y-7 text-center text-base leading-relaxed sm:text-lg">
+      <div>
+        <h3 class="font-bold italic text-cream">{PLES_DATA.tickets.studentInfo.heading}</h3>
+        {PLES_DATA.tickets.studentInfo.lines.map((line) => (
+          <p class="mt-1 text-cream/90">{line}</p>
+        ))}
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <h3 class="font-bold italic text-cream">{PLES_DATA.tickets.publicInfo.heading}</h3>
+          <p class="mt-1 text-cream/90">{PLES_DATA.tickets.publicInfo.text}</p>
+        </div>
+        <div>
+          <h3 class="font-bold italic text-cream">{PLES_DATA.tickets.whereToBuy.heading}</h3>
+          <p class="mt-1 text-cream/90">{PLES_DATA.tickets.whereToBuy.text}</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-bold italic text-cream">{PLES_DATA.tickets.moreInfo.heading}</h3>
+        <p class="mt-1 text-cream/90">
+          {PLES_DATA.tickets.moreInfo.text}{' '}
+          <a class="underline decoration-cream/60 underline-offset-4 hover:decoration-cream" href={`mailto:${PLES_DATA.tickets.moreInfo.contactEmail}`}>
+            {PLES_DATA.tickets.moreInfo.contactName}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="swiper tickets-swiper relative left-1/2 mt-12 w-screen -translate-x-1/2 md:static md:left-auto md:w-full md:translate-x-0 md:overflow-visible!">
+      <div class="swiper-wrapper md:grid! md:grid-cols-3 md:gap-8">
+        {PLES_DATA.tickets.tiers.map((tier, index) => (
+          <div class="swiper-slide">
+            <article class="relative mx-auto flex aspect-452/507 max-w-[320px] flex-col text-center text-brown md:w-full">
+          <svg
+            class="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 452 507"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <mask
+              id={`ticket-mask-${index}`}
+              style="mask-type:luminance"
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="452"
+              height="507"
+            >
+              <path
+                d="M410.146 0H41.5217C31.4542 0 23.293 8.16126 23.293 18.2287V488.124C23.293 498.191 31.4542 506.352 41.5217 506.352H410.146C420.214 506.352 428.375 498.191 428.375 488.124V18.2287C428.375 8.16126 420.214 0 410.146 0Z"
+                fill="white"
+              />
+              <path
+                d="M23.2922 276.469C36.1561 276.469 46.5844 266.041 46.5844 253.177C46.5844 240.313 36.1561 229.885 23.2922 229.885C10.4283 229.885 0 240.313 0 253.177C0 266.041 10.4283 276.469 23.2922 276.469Z"
+                fill="black"
+              />
+              <path
+                d="M428.376 276.469C441.24 276.469 451.668 266.041 451.668 253.177C451.668 240.313 441.24 229.885 428.376 229.885C415.512 229.885 405.084 240.313 405.084 253.177C405.084 266.041 415.512 276.469 428.376 276.469Z"
+                fill="black"
+              />
+            </mask>
+            <g mask={`url(#ticket-mask-${index})`}>
+              <path d="M428.375 0H23.293V506.352H428.375V0Z" fill="#FFFDE8" />
+            </g>
+          </svg>
+
+          <div class="relative z-10 flex h-1/2 items-center justify-center px-8 pt-4">
+            <h3 class="font-script text-4xl font-normal leading-tight sm:text-[2.6rem]">{tier.name}</h3>
+          </div>
+
+          <div class="relative z-10 mx-9 border-t-2 border-dashed border-brown/65" />
+
+          <div class="relative z-10 flex h-1/2 flex-col items-center justify-between px-7 pt-3 pb-4 sm:px-8 sm:pt-5 sm:pb-6">
+            <p class="text-xs leading-snug text-brown/90 sm:text-sm">{tier.description}</p>
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.18em] text-brown/80">Cena</span>
+              <strong class="font-script text-4xl font-normal leading-none">{tier.price}</strong>
+            </div>
+          </div>
+            </article>
+          </div>
+        ))}
+      </div>
+      <div class="swiper-pagination static! mt-6 md:hidden"></div>
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        class="inline-block rounded-xl bg-[#FFFDE8] px-10 py-3.5 text-xl font-bold italic text-brown transition hover:bg-pink"
+        href={PLES_DATA.tickets.buyUrl}
+        target="_blank"
+        rel="noreferrer"
+      >{PLES_DATA.tickets.buyButtonLabel}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Pagination } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/pagination';
+
+  const mq = window.matchMedia('(max-width: 767px)');
+  let swiper: Swiper | null = null;
+
+  const syncSwiper = () => {
+    if (mq.matches && !swiper) {
+      swiper = new Swiper('.tickets-swiper', {
+        modules: [Pagination],
+        slidesPerView: 1,
+        spaceBetween: 24,
+        centeredSlides: true,
+        pagination: {
+          el: '.tickets-swiper .swiper-pagination',
+          clickable: true,
+        },
+      });
+    } else if (!mq.matches && swiper) {
+      swiper.destroy(true, true);
+      swiper = null;
+    }
+  };
+
+  syncSwiper();
+  mq.addEventListener('change', syncSwiper);
+</script>
+
+<style>
+  .tickets-swiper :global(.swiper-pagination-bullet) {
+    background: #fffde8;
+    opacity: 0.4;
+  }
+
+  .tickets-swiper :global(.swiper-pagination-bullet-active) {
+    opacity: 1;
+  }
+</style>
